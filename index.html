@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQ Testi - Zeka Ölçeği</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1 class="logo">IQ Test</h1>
+            <div class="header-controls">
+                <button class="btn-icon" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reklam Alanı Üst -->
+    <div class="ad-space ad-top">
+        <!-- Google AdSense veya diğer reklam kodları buraya gelecek -->
+        <p style="color: #999; font-size: 12px; text-align: center; padding: 10px;">Reklam Alanı</p>
+    </div>
+
+    <div class="container">
+        <!-- Başlangıç Sayfası -->
+        <div id="startScreen" class="screen active">
+            <div class="welcome-content">
+                <div class="welcome-header">
+                    <h1>IQ Test</h1>
+                    <p class="subtitle">International Standard IQ Assessment</p>
+                </div>
+                <div class="description">
+                    <p>Kapsamlı bir bilişsel değerlendirme sağlayan bu test, mantıksal düşünme, problem çözme ve analitik becerilerinizi ölçer. 40 çeşitli zorluluk seviyesindeki soru ile zeka bölümünüzü kesin bir biçimde belirleyiniz.</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <span class="feature-number">40</span>
+                            <span class="feature-text">Soru</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-number">30</span>
+                            <span class="feature-text">Dakika</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-number">100%</span>
+                            <span class="feature-text">Doğru</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="startTest()">Teste Başla</button>
+            </div>
+        </div>
+
+        <!-- Test Sayfası -->
+        <div id="testScreen" class="screen">
+            <div class="test-header">
+                <div class="header-row">
+                    <div class="progress-info">
+                        <span id="questionNumber">Soru 1</span> / 40
+                    </div>
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="test-content">
+                <h2 id="questionText" class="question-text"></h2>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+
+            <div class="test-footer">
+                <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display:none;">← Geri</button>
+                <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">İleri →</button>
+            </div>
+        </div>
+
+        <!-- Sonuç Sayfası -->
+        <div id="resultScreen" class="screen">
+            <div class="result-content">
+                <h1>Değerlendirme Sonucu</h1>
+                <div class="score-circle">
+                    <div class="score-number" id="scoreDisplay">100</div>
+                    <div class="score-label">IQ Puanı</div>
+                </div>
+                <div class="score-interpretation" id="interpretation"></div>
+                <div class="detailed-stats">
+                    <div class="stat">
+                        <span class="stat-label">Doğru Cevap:</span>
+                        <span class="stat-value" id="correctCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Yanlış Cevap:</span>
+                        <span class="stat-value" id="incorrectCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Başarı Oranı:</span>
+                        <span class="stat-value" id="successRate">0%</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="restartTest()">Yeniden Başla</button>
+                <div class="result-footer">
+                    <button class="btn-link" onclick="showStats()">İstatistikler</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- İstatistikler Sayfası -->
+        <div id="statsScreen" class="screen">
+            <div class="stats-content">
+                <h1>İstatistikler</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">●</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Yapılan Testler</div>
+                            <div class="stat-value" id="totalTests">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">●</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Ortalama IQ</div>
+                            <div class="stat-value" id="avgScore">-</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">●</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Ortalama Başarı</div>
+                            <div class="stat-value" id="avgSuccess">-</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">●</div>
+                        <div class="stat-info">
+                            <div class="stat-label">En Yüksek IQ</div>
+                            <div class="stat-value" id="bestScore">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="performanceChart" class="performance-chart"></div>
+                <button class="btn btn-primary" onclick="backToStart()">Geri Dön</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reklam Alanı Alt -->
+    <div class="ad-space ad-bottom">
+        <!-- Google AdSense veya diğer reklam kodları buraya gelecek -->
+        <p style="color: #999; font-size: 12px; text-align: center; padding: 10px;">Reklam Alanı</p>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
